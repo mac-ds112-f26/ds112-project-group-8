@@ -1,15 +1,15 @@
----
-title: "Chris F"
----
+# ---
+# title: "Chris F"
+# ---
 
 Your exploratory data analysis of the team datasets go here.
 
 ```{r}
-library(tidyverse)
-library(DataExplorer)
-library(tidytuesdayR)
-
-soccer <- read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-04-04/soccer21-22.csv')
+# library(tidyverse)
+# library(DataExplorer)
+# library(tidytuesdayR)
+# 
+# soccer <- read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-04-04/soccer21-22.csv')
 
 ```
 Creates an HTML report of basic statistics, data structure, univariate plots, and correlation analyses.
@@ -19,7 +19,7 @@ Creates an HTML report of basic statistics, data structure, univariate plots, an
 
 Does the same in relation to the Home Team variable.
 ```{r}
-create_report(soccer, y = "HomeTeam")
+# create_report(soccer, y = "HomeTeam")
 ```
 
 Does the same in relation to the Away Team variable.
@@ -38,3 +38,44 @@ Does the same in relation to Full Time Away Goals.
 ```
 
 Going to only use one now for computational speed
+
+
+---
+title: "Chris F"
+format:
+  html:
+    embed-resources: false
+---
+
+Your exploratory data analysis of the team datasets go here.
+
+```{r}
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(DataExplorer)
+library(tidytuesdayR)
+
+soccer <- read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-04-04/soccer21-22.csv')
+```
+
+Creates an HTML report of basic statistics, data structure, univariate plots, and correlation analyses in relation to the **Home Team** variable.
+
+```{r}
+#| include: false
+
+create_report(
+  data = soccer,
+  y = "HomeTeam",
+  output_file = "soccer_hometeam_report.html",
+  output_dir = "."
+)
+```
+
+<iframe 
+  src="soccer_hometeam_report.html" 
+  width="100%" 
+  height="850px" 
+  style="border: 1px solid #ddd; border-radius: 6px;">
+</iframe>
