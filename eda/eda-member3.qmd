@@ -5,10 +5,11 @@ title: "Joe B"
 Your exploratory data analysis of the team datasets go here.
 
 ```{r}
-soccer <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-04-04/soccer21-22.csv')
-```
-```{r}
-soccer %>%
+library(tidyverse)
+
+soccer <- read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-04-04/soccer21-22.csv')
+
+soccer |>
   summarise(
     avg_home_goals = mean(FTHG, na.rm = TRUE),
     avg_away_goals = mean(FTAG, na.rm = TRUE),
@@ -23,14 +24,14 @@ The summary statistics show that home teams score more goals and take more shots
 
 
 ```{r}
-soccer %>%
+soccer |>
   summarise(
     Home = mean(FTHG),
     Away = mean(FTAG)
-  ) %>%
+  ) |>
   pivot_longer(everything(),
                names_to = "Location",
-               values_to = "Goals") %>%
+               values_to = "Goals") |>
   ggplot(aes(x = Location, y = Goals, fill = Location)) +
   geom_col() +
   labs(
@@ -42,11 +43,11 @@ soccer %>%
 ```
 
 ```{r}
-soccer %>%
-  select(HS, AS) %>%
+soccer |>
+  select(HS, AS) |>
   pivot_longer(everything(),
                names_to = "Location",
-               values_to = "Shots") %>%
+               values_to = "Shots") |>
   ggplot(aes(x = Location, y = Shots, fill = Location)) +
   geom_boxplot() +
   labs(
@@ -60,14 +61,14 @@ soccer %>%
 
 
 ```{r}
-soccer %>%
+soccer |>
   summarise(
     Home = sum(HST, na.rm = TRUE) / sum(HS, na.rm = TRUE) * 100,
     Away = sum(AST, na.rm = TRUE) / sum(AS, na.rm = TRUE) * 100
-  ) %>%
+  ) |>
   pivot_longer(everything(),
                names_to = "Location",
-               values_to = "Accuracy") %>%
+               values_to = "Accuracy") |>
   ggplot(aes(x = Location, y = Accuracy, fill = Location)) +
   geom_col() +
   labs(
