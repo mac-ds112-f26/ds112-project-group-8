@@ -1,17 +1,51 @@
-# ---
-# title: "Chris F"
-# ---
+---
+title: "Chris F"
+format:
+  html:
+    embed-resources: false
+---
 
 Your exploratory data analysis of the team datasets go here.
 
-```{r}
-# library(tidyverse)
-# library(DataExplorer)
-# library(tidytuesdayR)
-# 
-# soccer <- read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-04-04/soccer21-22.csv')
 
+```{r}
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(DataExplorer)
+library(tidytuesdayR)
+
+soccer <- read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-04-04/soccer21-22.csv')
+fbdata <- read.csv('C://Users/frant/OneDrive/Documents/GitHub/Fall 26 Stat 112/ds112-project-group-8/eda/Prem data - Sheet1.csv')
 ```
+
+Creates an HTML report of basic statistics, data structure, univariate plots, and correlation analyses in relation to the **Home Team** variable.
+
+```{r}
+#| include: false
+
+create_report(
+  data = soccer,
+  y = "HomeTeam",
+  output_file = "soccer_hometeam_report.html",
+  output_dir = "."
+)
+```
+
+<iframe 
+  src="soccer_hometeam_report.html" 
+  width="100%" 
+  height="850px" 
+  style="border: 1px solid #ddd; border-radius: 6px;">
+</iframe>
+
+
+
+```{=html}
+<iframe src="soccer_hometeam_report.html" width="100%" height="500px" style="border:none;"></iframe>
+```
+
 Creates an HTML report of basic statistics, data structure, univariate plots, and correlation analyses.
 ```{r}
 #create_report(soccer)
@@ -40,49 +74,167 @@ Does the same in relation to Full Time Away Goals.
 Going to only use one now for computational speed
 
 
----
-title: "Chris F"
-format:
-  html:
-    embed-resources: false
----
-
-Your exploratory data analysis of the team datasets go here.
 
 ```{r}
-#| message: false
-#| warning: false
-
-library(tidyverse)
-library(DataExplorer)
-library(tidytuesdayR)
-
-soccer <- read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-04-04/soccer21-22.csv')
+fbdata |>
+  ggplot(aes(x = Attendance, y = Pts.MP, size = GD, color = GD)) +
+  geom_point() +
+  geom_smooth(method = 'lm', se = FALSE) +
+  labs(title = "Points per Match vs Average Attendence",
+    subtitle = "A higher average attendence is related to more points per match.",
+    x = "Average Attendance",
+    y = "Points per Match",
+    caption = "12/2/26. Created by Chris Frantz with FBref data.") +
+  theme_minimal() +
+  theme(legend.position = "none", plot.caption = element_text(hjust = 0.5))
 ```
-
-Creates an HTML report of basic statistics, data structure, univariate plots, and correlation analyses in relation to the **Home Team** variable.
 
 ```{r}
-#| include: false
-
-create_report(
-  data = soccer,
-  y = "HomeTeam",
-  output_file = "soccer_hometeam_report.html",
-  output_dir = "."
-)
+fbdata |>
+  ggplot(aes(x = Attendance, y = Pts, size = GD, color = GD)) +
+  geom_point() +
+  geom_smooth(method = 'lm', se = FALSE) +
+  labs(title = "Total Points vs Average Attendence",
+    subtitle = "A higher average attendence is related to more total points.",
+    x = "Average Attendance",
+    y = "Total Points",
+    caption = "12/2/26. Created by Chris Frantz with FBref data.") +
+  theme_minimal() +
+  theme(legend.position = "none", plot.caption = element_text(hjust = 0.5))
 ```
 
-<iframe 
-  src="soccer_hometeam_report.html" 
-  width="100%" 
-  height="850px" 
-  style="border: 1px solid #ddd; border-radius: 6px;">
-</iframe>
 
+```{r}
+soccer <- soccer |>
+  left_join(
+    fbdata |>
+      rename(HomeTeam = Squad, home_attendance = Attendance),
+      by = "HomeTeam") |>
+  left_join(
+    fbdata |>
+      rename(
+        AwayTeam = Squad, away_attendance = Attendance),
+        by = "AwayTeam")|>
+  mutate(
+    HomeTeam = recode(
+      HomeTeam,
+      "Man United" = "Manchester Utd",
+      "Man City" = "Manchester City", 
+      "Leicester" = "Leicester City",
+      "Norwich" = "Norwich City",
+      "Leeds" = "Leeds United"))
 
-
-```{=html}
-<iframe src="soccer_hometeam_report.html" width="100%" height="500px" style="border:none;"></iframe>
+soccer |>
+  ggplot(aes(x = home_attendance, y = FTHG, color = FTR)) +
+  geom_point(alpha = 0.7) +
+  labs(
+    title = "Match Results by Attendance and Home Goals",
+    x = "Match Attendance",
+    y = "Goals Scored",
+    color = "Match Result") +
+  scale_color_manual(values = c(
+  "H" = "#0072B2",
+  "D" = "#E69F00",
+  "A" = "#D55E00")) +
+  theme_minimal()
 ```
+```{r}
+soccer |>
+  group_by(FTR) |>
+  summarise(avg_goals = mean(FTHG, na.rm = TRUE)) |>
+  ggplot(aes(x = FTR, y = avg_goals, fill = FTR)) +
+  geom_col() +
+  scale_fill_manual(values = c(
+    "H" = "#0072B2",
+    "D" = "#E69F00",
+    "A" = "#D55E00"
+  )) +
+  labs(
+    title = "Average Goals Scored by Match Result",
+    x = "Match Result",
+    y = "Average Goals Scored",
+    fill = "Match Result"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+soccer |>
+  group_by(FTR) |>
+  summarise(avg_attendance = mean(home_attendance, na.rm = TRUE)) |>
+  ggplot(aes(x = FTR, y = avg_attendance, fill = FTR)) +
+  geom_col() +
+  scale_fill_manual(values = c(
+    "H" = "#0072B2",
+    "D" = "#E69F00",
+    "A" = "#D55E00"
+  )) +
+  labs(
+    title = "Average Home-Team Attendance by Match Result",
+    x = "Match Result",
+    y = "Average Season Attendance",
+    fill = "Match Result"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+soccer|>
+  mutate(
+    attendance_level = if_else(
+      home_attendance >= median(home_attendance, na.rm = TRUE),
+      "High Attendance",
+      "Low Attendance")) |>
+  group_by(FTR, attendance_level) |>
+  summarise(
+    avg_goals = mean(FTHG, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  ggplot(aes(
+    x = FTR,
+    y = avg_goals,
+    fill = attendance_level
+  )) +
+  geom_col(position = "dodge") +
+  scale_fill_manual(values = c(
+    "High Attendance" = "#0072B2",
+    "Low Attendance" = "#E69F00"
+  )) +
+  labs(
+    title = "Goals Scored by Match Result and Attendance",
+    x = "Match Result",
+    y = "Average Goals Scored",
+    fill = "Attendance Level"
+  ) +
+  theme_minimal()
+
+```
+
+
+```{r}
+sum(is.na(fbdata$home_attendance))
+sum(is.na(fbdata$match_result))
+
+soccer |>
+  filter(is.na(home_attendance)) |>
+  distinct(HomeTeam)
+```
+
+```{r}
+soccer |>
+  group_by(HomeTeam) |>
+  mutate(total_HG = sum(FTHG))|>
+  mutate(total_AG = sum(FTAG))|>
+  ggplot(aes(y = total_HG, x = total_AG, size = home_attendance)) +
+  geom_point() +
+  # geom_smooth(method = "lm") +
+  labs(
+    title = "Home vs Away Goals",
+    x = "Total Away Goals Scored",
+    y = "Total Home Goals Scored",
+    fill = "Attendance Level"
+  ) +
+  theme_minimal()
+```
+
 
