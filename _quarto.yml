@@ -21,7 +21,7 @@ number-depth: 2
 
 
 book:
-  title: "Project Title"
+  title: "Home Team Advantage in the Premier League"
   author: ["Chris F", "Jack F", "Joey B"]
   date: today  # use today to update date published based on last time project was edited
   date-format: full
