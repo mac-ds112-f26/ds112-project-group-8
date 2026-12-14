@@ -30,7 +30,7 @@ Combined, we can conclude that there is indeed an evident home-field advantage, 
 We were limited in the size of the dataset. We only had one season of data, with some pretty basic variables. Our next steps would be to expand the dataset to include multiple Premier League seasons, and to examine matches played without fans during COVID-19 to better understand the impact of attendance on match outcome.
 
 ## Project Presentation Video and Slides
-[Watch our Presentation Video]()
+[Watch our Presentation Video](https://youtu.be/wI89PILTlR4)
 [Use this link to view the slides along with the video. ](https://docs.google.com/presentation/d/1ftueteScjQ-vOZhsdZw1MTaoeQci9Qnv2SJ-NGrq10A/edit?slide=id.h5424fb0c2139c413_0_540#slide=id.h5424fb0c2139c413_0_540)
 
 
