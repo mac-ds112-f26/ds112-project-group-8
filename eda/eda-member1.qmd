@@ -1,17 +1,51 @@
-# ---
-# title: "Chris F"
-# ---
+---
+title: "Chris F"
+format:
+  html:
+    embed-resources: false
+---
 
 Your exploratory data analysis of the team datasets go here.
 
-```{r}
-# library(tidyverse)
-# library(DataExplorer)
-# library(tidytuesdayR)
-# 
-# soccer <- read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-04-04/soccer21-22.csv')
 
+```{r}
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(DataExplorer)
+library(tidytuesdayR)
+
+soccer <- read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-04-04/soccer21-22.csv')
+fbdata <- read.csv('C://Users/frant/OneDrive/Documents/GitHub/Fall 26 Stat 112/ds112-project-group-8/eda/Prem data - Sheet1.csv')
 ```
+
+Creates an HTML report of basic statistics, data structure, univariate plots, and correlation analyses in relation to the **Home Team** variable.
+
+```{r}
+#| include: false
+
+create_report(
+  data = soccer,
+  y = "HomeTeam",
+  output_file = "soccer_hometeam_report.html",
+  output_dir = "."
+)
+```
+
+<iframe 
+  src="soccer_hometeam_report.html" 
+  width="100%" 
+  height="850px" 
+  style="border: 1px solid #ddd; border-radius: 6px;">
+</iframe>
+
+
+
+```{=html}
+<iframe src="soccer_hometeam_report.html" width="100%" height="500px" style="border:none;"></iframe>
+```
+
 Creates an HTML report of basic statistics, data structure, univariate plots, and correlation analyses.
 ```{r}
 #create_report(soccer)
@@ -40,49 +74,201 @@ Does the same in relation to Full Time Away Goals.
 Going to only use one now for computational speed
 
 
----
-title: "Chris F"
-format:
-  html:
-    embed-resources: false
----
-
-Your exploratory data analysis of the team datasets go here.
 
 ```{r}
-#| message: false
-#| warning: false
-
-library(tidyverse)
-library(DataExplorer)
-library(tidytuesdayR)
-
-soccer <- read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-04-04/soccer21-22.csv')
+fbdata |>
+  ggplot(aes(x = Attendance, y = Pts.MP, size = GD, color = GD)) +
+  geom_point() +
+  geom_smooth(method = 'lm', se = FALSE) +
+  labs(title = "Points per Match vs Average Attendence",
+    subtitle = "A higher average attendence is related to more points per match.",
+    x = "Average Attendance",
+    y = "Points per Match",
+    caption = "12/2/26. Created by Chris Frantz with FBref data.") +
+  theme_minimal() +
+  theme(plot.caption = element_text(hjust = 0.5))
 ```
 
-Creates an HTML report of basic statistics, data structure, univariate plots, and correlation analyses in relation to the **Home Team** variable.
+```{r}
+soccer |>
+  group_by(FTR) |>
+  summarise(avg_goals = mean(FTHG, na.rm = TRUE)) |>
+  ggplot(aes(x = FTR, y = avg_goals, fill = FTR)) +
+  geom_col() +
+  scale_fill_manual(values = c(
+    "H" = "#0072B2",
+    "D" = "#E69F00",
+    "A" = "#D55E00"
+  )) +
+  labs(
+    title = "Average Goals Scored by Match Result",
+    x = "Match Result",
+    y = "Average Goals Scored",
+    fill = "Match Result"
+  ) +
+  theme_minimal()
+```
+
 
 ```{r}
-#| include: false
 
-create_report(
-  data = soccer,
-  y = "HomeTeam",
-  output_file = "soccer_hometeam_report.html",
-  output_dir = "."
+soccer <- soccer |>
+  mutate(
+    HomeTeam = recode(HomeTeam,
+      "Man City" = "Manchester City",
+      "Man United" = "Manchester Utd",
+      "Leicester" = "Leicester City",
+      "Leeds" = "Leeds United",
+      "Norwich" = "Norwich City"
+    ),
+    AwayTeam = recode(AwayTeam,
+      "Man City" = "Manchester City",
+      "Man United" = "Manchester Utd",
+      "Leicester" = "Leicester City",
+      "Leeds" = "Leeds United",
+      "Norwich" = "Norwich City"
+    )
+  )
+```
+
+```{r}
+team_stats <- fbdata |>
+  select(
+    Squad,
+    Attendance,
+    Pts
+  )
+
+soccer <- soccer |>
+  left_join(
+    team_stats |>
+      rename(
+        HomeTeam = Squad,
+        home_attendance = Attendance,
+        home_points = Pts
+      ),
+    by = "HomeTeam"
+  ) |>
+  left_join(
+    team_stats |>
+      rename(
+        AwayTeam = Squad,
+        away_attendance = Attendance,
+        away_points = Pts
+      ),
+    by = "AwayTeam"
+  )
+```
+
+
+```{r}
+team_goals <- bind_rows(
+  soccer |>
+    group_by(HomeTeam) |>
+    summarise(
+      team = first(HomeTeam),
+      location = "Home",
+      goals = sum(FTHG),
+      attendance = first(home_attendance),
+      points = first(home_points),
+      .groups = "drop"
+    ),
+
+  soccer |>
+    group_by(AwayTeam) |>
+    summarise(
+      team = first(AwayTeam),
+      location = "Away",
+      goals = sum(FTAG),
+      attendance = first(away_attendance),
+      points = first(away_points),
+      .groups = "drop"
+    )
 )
 ```
 
-<iframe 
-  src="soccer_hometeam_report.html" 
-  width="100%" 
-  height="850px" 
-  style="border: 1px solid #ddd; border-radius: 6px;">
-</iframe>
 
+```{r}
+#| fig-width: 12
+#| fig-height: 7.5
+#| out-width: 100%
 
+ggplot(team_goals, aes(
+  y = goals,
+  x = attendance,
+  color = team,
+  shape = location
+)) +
+  geom_point(size = 3, alpha = 1.2) +
+  geom_smooth(
+    aes(group = location, linetype = location),
+    method = "lm",
+    formula = y ~ x,
+    color = "black",
+    linewidth = 1.2,
+    se = FALSE,
+    inherit.aes = TRUE
+  ) +
+  labs(
+    title = "Premier League Goals and Attendance (2021–22)",
+    y = "Total Goals",
+    x = "Average Season Attendance",
+    caption = "12/2/26. Created by Chris Frantz with FBref and TidyTuesday data.",
+    color = "Team",
+    shape = "Location"
+  ) +
+  scale_shape_manual(values = c(
+    "Home" = 16,
+    "Away" = 17
+  )) +
+  theme_minimal() +
+  theme(
+    legend.position = "right",
+    legend.text = element_text(size = 7),
+    legend.title = element_text(face = "bold")
+  )
+```
 
-```{=html}
-<iframe src="soccer_hometeam_report.html" width="100%" height="500px" style="border:none;"></iframe>
+```{r}
+man_city <- soccer |>
+  filter(HomeTeam == "Manchester City" |
+         AwayTeam == "Manchester City") |>
+  mutate(
+    Date = as.Date(Date, format = "%d/%m/%Y"),
+    goals = if_else(
+      HomeTeam == "Manchester City",
+      FTHG,
+      FTAG
+    ),
+    location = if_else(
+      HomeTeam == "Manchester City",
+      "Home",
+      "Away"
+    )
+  )
+
+ggplot(man_city, aes(
+  x = Date,
+  y = goals,
+  color = location
+)) +
+  geom_point(size = 3, alpha = 1.5) +
+  geom_line(aes(group = 1), color = "grey70") +
+  scale_color_manual(values = c(
+    "Home" = "skyblue",
+    "Away" = "darkblue"
+  )) +
+  scale_y_continuous(breaks = 0:8) +
+  labs(
+    title = "Manchester City Goals per Match (2021–22)",
+    x = "Match Date",
+    y = "Goals Scored",
+    color = "Match Location",
+    caption = "12/2/26. Created by Chris Frantz with FBref and TidyTuesday data."
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5)
+  )
 ```
 
