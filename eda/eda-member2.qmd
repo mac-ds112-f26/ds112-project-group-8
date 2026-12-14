@@ -19,6 +19,8 @@ ggplot(soccer, aes(x = FTR, fill = FTR)) +
   geom_bar() +
   labs(
     title = "Distribution of Soccer Match Results",
+    subtitle = "Home wins, draws, and away wins",
+    caption = "12/2/26. Created by Jack Freimann with FBref data.",
     x = "Match Result",
     y = "Number of Matches"
   ) +
@@ -42,6 +44,65 @@ ggplot(soccer, aes(x = HS, y = FTHG)) +
     title = "Relationship Between Shots and Goals", 
     x = "Home Team Shots", 
     y = "Home Team Goals"
+  ) +
+  theme_minimal()
+```
+```{r}
+soccer %>%
+  summarise(
+    Home = sum(HR, na.rm = TRUE),
+    Away = sum(AR, na.rm = TRUE)
+  ) %>%
+  pivot_longer(
+    cols = everything(),
+    names_to = "Team",
+    values_to = "Red_Cards"
+  ) %>%
+  ggplot(aes(x = Team, y = Red_Cards, fill = Team)) +
+  geom_col() +
+  labs(
+    title = "Red Cards: Home vs. Away Teams",
+    subtitle = "Total red cards across all matches",
+    x = "Team Location",
+    y = "Number of Red Cards",
+    caption = "12/2/26. Created by Jack Freimann with FBref data."
+  ) +
+  scale_fill_manual(
+    values = c("Home" = "firebrick", "Away" = "darkred")
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+```{r}
+soccer %>%
+  mutate(
+    Red_Card = if_else(
+      HR > 0 | AR > 0,
+      "Red Card",
+      "No Red Card"
+    ),
+    Result = recode(
+      FTR,
+      "H" = "Home Win",
+      "D" = "Draw",
+      "A" = "Away Win"
+    )
+  ) %>%
+  ggplot(aes(x = Result, fill = Red_Card)) +
+  geom_bar(position = "dodge") +
+  labs(
+    title = "Soccer Match Results With and Without Red Cards",
+    subtitle = "Comparing match outcomes based on red card occurrences",
+    x = "Match Result",
+    y = "Number of Matches",
+    fill = "Red Card Status",
+    caption = "12/2/26. Created by Jack Freimann with FBref data."
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Red Card" = "firebrick",
+      "No Red Card" = "steelblue"
+    )
   ) +
   theme_minimal()
 ```
