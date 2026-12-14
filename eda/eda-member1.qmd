@@ -17,7 +17,7 @@ library(DataExplorer)
 library(tidytuesdayR)
 
 soccer <- read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-04-04/soccer21-22.csv')
-fbdata <- read.csv('C://Users/frant/OneDrive/Documents/GitHub/Fall 26 Stat 112/ds112-project-group-8/eda/Prem data - Sheet1.csv')
+fbdata <- read.csv('Prem data - Sheet1.csv')
 ```
 
 Creates an HTML report of basic statistics, data structure, univariate plots, and correlation analyses in relation to the **Home Team** variable.
