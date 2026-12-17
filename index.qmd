@@ -2,9 +2,39 @@
 title: "Report"
 ---
 
-Your report goes here.
+## Motivation: 
+The motivation for this project was easily apparent for us. We are all soccer players and we have a shared interest in the premier league. We had heard about a potential home-field advantage, and we feel like it exists, but we wanted to dig into the data for confirmation. This project is important to understand the context of each game and understand how one team has a greater chance of winning before the kickoff.
 
-```{r}
-# a test code chunk
-```
+## Research Question: 
+We attempt to answer the question: Is there an evident home field advantage in the Premier League? We want to understand if and how home teams gain an advantage over their opponent, using in-game statistics like goals scored and red cards, as well as external factors like attendance rates. We want to look at each of these pieces individually and collectively to come to a conclusion.
+
+## Background
+The Premier League is the top soccer league in the UK. The 20 teams in the league play every other team twice, at home and away, for a total of 38 games for each team.
+Now the variables we looked at will be defined:
+Points - A team earns 3 points for a win, 1 point for a draw, and 0 points for a loss.
+Goals -  A goal is worth one point. Whichever team has more points wins the match.
+Goal Difference - goals scored minus goals conceded.
+Red Cards - A red card is shown to a player for two reasons: serious foul play, or violent conduct. The player is removed from the match and their team must play down one player for the remainder of the match.
+Attendance - The average number of spectators at the stadium watching the match.
+
+## Data
+We used Premier League match data from all 380 matches from the 2021-22 Premier League season. We found the data in the 2023-04-04 entry in the tidytuesday repository and FBref final table data. This data is widely available and routinely collected by analysts for the Premier League, its teams, and sports publications.
+To effectively use the data we needed to join the two data sets and edit the names of the teams so that they matched. Commonly abbreviated team names needed to be extended to join the data sets (e.g. Man Utd -> Manchester United, Leeds -> Leeds United, etc). The data sets record 22 variables from all 380 games/observations. It is a mix between categorical and quantitative variables.
+
+## Data Insights and Conclusions.
+We found that more goals were scored at home than away, and that the home team won quite a few more games than the away teams. We found that red cards are given more frequently to the away team. Since red cards are a massive disadvantage for the team receiving them, the home team gains an advantage here. We also found that the support of a crowd matters. Attendance is related to the number of points a team earns throughout the season. A higher average attendance was associated with more total points on average. Of course, a bigger stadium capacity could mean more away fans too, but the data shows that away teams earned fewer points per unit increase in attendance than the home team. 15 of the 20 teams scored more goals at home than they did away. Looking at the league winners of this season, Manchester City, we see that of the 16 times they scored three or more goals, ten of those were at home. They scored 19 more goals at home than away throughout the season. Nearly 20% more of their goals were scored at home.
+Combined, we can conclude that there is indeed an evident home-field advantage, using the in-match statistics and external crowd support.
+
+## Limitations and Future Work.
+We were limited in the size of the dataset. We only had one season of data, with some pretty basic variables. Our next steps would be to expand the dataset to include multiple Premier League seasons, and to examine matches played without fans during COVID-19 to better understand the impact of attendance on match outcome.
+
+## Project Presentation Video and Slides
+<div style="display: flex; gap: 15px; width: 100%; align-items: flex-start;">
+<div style="width: 50%; min-width: 0;">
+<iframe src="https://www.youtube.com/embed/wI89PILTlR4" width="100%" height="315" frameborder="0" allowfullscreen></iframe>
+</div>
+<div style="width: 50%; min-width: 0;">
+<iframe src="https://docs.google.com/presentation/d/1ftueteScjQ-vOZhsdZw1MTaoeQci9Qnv2SJ-NGrq10A/embed?start=false&loop=false&delayms=3000" width="100%" height="315" frameborder="0" allowfullscreen></iframe>
+</div>
+</div>
 
