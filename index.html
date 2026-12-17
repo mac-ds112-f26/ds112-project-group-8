@@ -411,20 +411,19 @@ cookieconsent.run({
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#motivation" id="toc-motivation" class="nav-link active" data-scroll-target="#motivation">Motivation:</a></li>
-  <li><a href="#research-question" id="toc-research-question" class="nav-link" data-scroll-target="#research-question">Research Question:</a></li>
+  <li><a href="#motivation" id="toc-motivation" class="nav-link active" data-scroll-target="#motivation">Motivation</a></li>
+  <li><a href="#research-question" id="toc-research-question" class="nav-link" data-scroll-target="#research-question">Research Question</a></li>
   <li><a href="#background" id="toc-background" class="nav-link" data-scroll-target="#background">Background</a></li>
   <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
-  <li><a href="#data-insights-and-conclusions." id="toc-data-insights-and-conclusions." class="nav-link" data-scroll-target="#data-insights-and-conclusions.">Data Insights and Conclusions.</a></li>
-  <li><a href="#visual-evidence-of-home-field-advantage" id="toc-visual-evidence-of-home-field-advantage" class="nav-link" data-scroll-target="#visual-evidence-of-home-field-advantage">Visual Evidence of Home-Field Advantage</a>
+  <li><a href="#data-insights-and-conclusions" id="toc-data-insights-and-conclusions" class="nav-link" data-scroll-target="#data-insights-and-conclusions">Data Insights and Conclusions</a></li>
+  <li><a href="#does-playing-at-home-actually-matter" id="toc-does-playing-at-home-actually-matter" class="nav-link" data-scroll-target="#does-playing-at-home-actually-matter">Does Playing at Home Actually Matter?</a></li>
+  <li><a href="#what-makes-home-teams-more-successful" id="toc-what-makes-home-teams-more-successful" class="nav-link" data-scroll-target="#what-makes-home-teams-more-successful">What Makes Home Teams More Successful?</a></li>
+  <li><a href="#looking-at-manchester-city" id="toc-looking-at-manchester-city" class="nav-link" data-scroll-target="#looking-at-manchester-city">Looking at Manchester City</a></li>
+  <li><a href="#bringing-everything-together" id="toc-bringing-everything-together" class="nav-link" data-scroll-target="#bringing-everything-together">Bringing Everything Together</a>
   <ul class="collapse">
-  <li><a href="#average-goals-home-vs.-away" id="toc-average-goals-home-vs.-away" class="nav-link" data-scroll-target="#average-goals-home-vs.-away">Average Goals: Home vs.&nbsp;Away</a></li>
-  <li><a href="#distribution-of-soccer-match-results" id="toc-distribution-of-soccer-match-results" class="nav-link" data-scroll-target="#distribution-of-soccer-match-results">Distribution of Soccer Match Results</a></li>
-  <li><a href="#premier-league-goals-and-attendance" id="toc-premier-league-goals-and-attendance" class="nav-link" data-scroll-target="#premier-league-goals-and-attendance">Premier League Goals and Attendance</a></li>
-  <li><a href="#manchester-city-goals-per-match" id="toc-manchester-city-goals-per-match" class="nav-link" data-scroll-target="#manchester-city-goals-per-match">Manchester City Goals per Match</a></li>
-  </ul></li>
-  <li><a href="#limitations-and-future-work." id="toc-limitations-and-future-work." class="nav-link" data-scroll-target="#limitations-and-future-work.">Limitations and Future Work.</a></li>
+  <li><a href="#limitations-and-future-work" id="toc-limitations-and-future-work" class="nav-link" data-scroll-target="#limitations-and-future-work">Limitations and Future Work</a></li>
   <li><a href="#project-presentation-video-and-slides" id="toc-project-presentation-video-and-slides" class="nav-link" data-scroll-target="#project-presentation-video-and-slides">Project Presentation Video and Slides</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -466,11 +465,11 @@ cookieconsent.run({
 
 
 <section id="motivation" class="level2">
-<h2 class="anchored" data-anchor-id="motivation">Motivation:</h2>
+<h2 class="anchored" data-anchor-id="motivation">Motivation</h2>
 <p>The motivation for this project was easily apparent for us. We are all soccer players and we have a shared interest in the premier league. We had heard about a potential home-field advantage, and we feel like it exists, but we wanted to dig into the data for confirmation. This project is important to understand the context of each game and understand how one team has a greater chance of winning before the kickoff.</p>
 </section>
 <section id="research-question" class="level2">
-<h2 class="anchored" data-anchor-id="research-question">Research Question:</h2>
+<h2 class="anchored" data-anchor-id="research-question">Research Question</h2>
 <p>We attempt to answer the question: Is there an evident home field advantage in the Premier League? We want to understand if and how home teams gain an advantage over their opponent, using in-game statistics like goals scored and red cards, as well as external factors like attendance rates. We want to look at each of these pieces individually and collectively to come to a conclusion.</p>
 </section>
 <section id="background" class="level2">
@@ -479,33 +478,40 @@ cookieconsent.run({
 </section>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data</h2>
-<p>We used Premier League match data from all 380 matches from the 2021-22 Premier League season. We found the data in the 2023-04-04 entry in the tidytuesday repository and FBref final table data. This data is widely available and routinely collected by analysts for the Premier League, its teams, and sports publications. To effectively use the data we needed to join the two data sets and edit the names of the teams so that they matched. Commonly abbreviated team names needed to be extended to join the data sets (e.g.&nbsp;Man Utd -&gt; Manchester United, Leeds -&gt; Leeds United, etc). The data sets record 22 variables from all 380 games/observations. It is a mix between categorical and quantitative variables.</p>
+<p>We used Premier League match data from all 380 matches from the 2021-22 Premier League season. We found the data in the 2023-04-04 entry in the tidytuesday repository and FBref final table data. This data is widely available and routinely collected by analysts for the Premier League, its teams, and sports publications. To effectively use the data we needed to join the two data sets and edit the names of the teams so that they matched. Commonly abbreviated team names needed to be extended to join the data sets (e.g.&nbsp;Man Utd -&gt; Manchester United, Leeds -&gt; Leeds United, etc). The data sets record 22 variables from all 380 games/observations. It is a mix between categorical and quantitative variables. Tidy Verse Link -&gt; https://github.com/rfordatascience/tidytuesday/blob/main/data/2023/2023-04-04/readme.md FBref -&gt; https://fbref.com/en/</p>
 </section>
-<section id="data-insights-and-conclusions." class="level2">
-<h2 class="anchored" data-anchor-id="data-insights-and-conclusions.">Data Insights and Conclusions.</h2>
-<p>We found that more goals were scored at home than away, and that the home team won quite a few more games than the away teams. We found that red cards are given more frequently to the away team. Since red cards are a massive disadvantage for the team receiving them, the home team gains an advantage here. We also found that the support of a crowd matters. Attendance is related to the number of points a team earns throughout the season. A higher average attendance was associated with more total points on average. Of course, a bigger stadium capacity could mean more away fans too, but the data shows that away teams earned fewer points per unit increase in attendance than the home team. 15 of the 20 teams scored more goals at home than they did away. Looking at the league winners of this season, Manchester City, we see that of the 16 times they scored three or more goals, ten of those were at home. They scored 19 more goals at home than away throughout the season. Nearly 20% more of their goals were scored at home. Combined, we can conclude that there is indeed an evident home-field advantage, using the in-match statistics and external crowd support.</p>
+<section id="data-insights-and-conclusions" class="level2">
+<h2 class="anchored" data-anchor-id="data-insights-and-conclusions">Data Insights and Conclusions</h2>
 </section>
-<section id="visual-evidence-of-home-field-advantage" class="level2">
-<h2 class="anchored" data-anchor-id="visual-evidence-of-home-field-advantage">Visual Evidence of Home-Field Advantage</h2>
-<section id="average-goals-home-vs.-away" class="level3">
-<h3 class="anchored" data-anchor-id="average-goals-home-vs.-away">Average Goals: Home vs.&nbsp;Away</h3>
+<section id="does-playing-at-home-actually-matter" class="level1">
+<h1>Does Playing at Home Actually Matter?</h1>
+<p>At the beginning of this project, we shared a common belief: playing at home gives a Premier League team an advantage. As soccer players ourselves, this was something we had experienced and noticed, but we wanted to determine whether the numbers supported what we thought we knew. Our first step was to look at the most straightforward measure of offensive performance: goals scored.</p>
+<p>What we found supported our initial suspicion. On average, teams scored more goals when playing at home than when playing away. In fact, 15 of the 20 Premier League teams scored more goals at home throughout the 2021–22 season. This suggests that the advantage of playing at home goes beyond simply having familiar surroundings.</p>
 <p><img src="assets/average-goals.png" class="img-fluid" style="width:60.0%"></p>
-</section>
-<section id="distribution-of-soccer-match-results" class="level3">
-<h3 class="anchored" data-anchor-id="distribution-of-soccer-match-results">Distribution of Soccer Match Results</h3>
+<p>But scoring more goals does not necessarily mean winning more games. We wanted to see whether this offensive advantage translated into actual results. When we examined the distribution of match outcomes, we found that home teams won considerably more games than away teams. This was an important finding because it connected the difference in goals scored to something that ultimately matters most in soccer: earning points and winning matches.</p>
 <p><img src="assets/Math-Results.png" class="img-fluid" style="width:60.0%"></p>
 </section>
-<section id="premier-league-goals-and-attendance" class="level3">
-<h3 class="anchored" data-anchor-id="premier-league-goals-and-attendance">Premier League Goals and Attendance</h3>
+<section id="what-makes-home-teams-more-successful" class="level1">
+<h1>What Makes Home Teams More Successful?</h1>
+<p>After establishing that home teams generally performed better, we wanted to explore what might explain this advantage. One factor we were particularly interested in was the influence of the crowd. Anyone who has played in a loud stadium understands how much the atmosphere can affect a match. We wanted to see whether our data reflected that experience.</p>
+<p>Our analysis showed a positive relationship between average attendance and total goals scored. The relationship also differed between home and away teams, with away teams showing a weaker relationship between attendance and goals than home teams. This suggests that crowd support may play a role in offensive performance, although attendance alone cannot establish that crowd support causes teams to score more goals.</p>
 <p><img src="assets/attendance-goals.png" class="img-fluid" style="width:60.0%"></p>
+<p>Crowd support was not the only potential explanation we considered. We also examined red cards and found that away teams received them more frequently than home teams. This matters because a red card forces a team to play with one fewer player for the remainder of the match. Being down a player can make it much harder to defend, create scoring opportunities, and compete for points. While this does not necessarily explain why away teams receive more red cards, it represents another difference that could contribute to the home team’s advantage.</p>
 </section>
-<section id="manchester-city-goals-per-match" class="level3">
-<h3 class="anchored" data-anchor-id="manchester-city-goals-per-match">Manchester City Goals per Match</h3>
+<section id="looking-at-manchester-city" class="level1">
+<h1>Looking at Manchester City</h1>
+<p>To put our league-wide findings into perspective, we decided to look more closely at Manchester City, the champions of the 2021–22 Premier League season. We thought examining one of the league’s strongest teams would provide a useful example of how home-field advantage might appear at the individual team level.</p>
+<p>Even for a dominant team like Manchester City, the difference between home and away performances was noticeable. Of the 16 matches in which they scored three or more goals, 10 occurred at home. Across the entire season, Manchester City scored 19 more goals at home than away, meaning nearly 20% more of their goals came in home matches.</p>
 <p><img src="assets/man-city.png" class="img-fluid" style="width:60.0%"></p>
 </section>
-</section>
-<section id="limitations-and-future-work." class="level2">
-<h2 class="anchored" data-anchor-id="limitations-and-future-work.">Limitations and Future Work.</h2>
+<section id="bringing-everything-together" class="level1">
+<h1>Bringing Everything Together</h1>
+<p>When we began this project, we wanted to determine whether home-field advantage in the Premier League was actually supported by data or simply something that players, fans, and commentators believed existed. After examining 380 matches from the 2021–22 season, our findings strongly support the existence of a home-field advantage.</p>
+<p>Home teams scored more goals, won more matches, and appeared to benefit from factors such as crowd attendance. We also found that away teams received red cards more frequently, potentially putting them at an additional disadvantage. Our examination of Manchester City provided another example of how these differences can appear even among the league’s strongest teams.</p>
+<p>Although we were limited to one season of data, the patterns we uncovered suggest that playing at home matters. What initially started as a shared belief among a group of soccer players became a finding supported by statistical evidence.</p>
+<p>We found that more goals were scored at home than away, and that the home team won quite a few more games than the away teams. We found that red cards are given more frequently to the away team. Since red cards are a massive disadvantage for the team receiving them, the home team gains an advantage here. We also found that the support of a crowd matters. Attendance is related to the number of points a team earns throughout the season. A higher average attendance was associated with more total points on average. Of course, a bigger stadium capacity could mean more away fans too, but the data shows that away teams earned fewer points per unit increase in attendance than the home team. 15 of the 20 teams scored more goals at home than they did away. Looking at the league winners of this season, Manchester City, we see that of the 16 times they scored three or more goals, ten of those were at home. They scored 19 more goals at home than away throughout the season. Nearly 20% more of their goals were scored at home. Combined, we can conclude that there is indeed an evident home-field advantage, using the in-match statistics and external crowd support.</p>
+<section id="limitations-and-future-work" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-future-work">Limitations and Future Work</h2>
 <p>We were limited in the size of the dataset. We only had one season of data, with some pretty basic variables. Our next steps would be to expand the dataset to include multiple Premier League seasons, and to examine matches played without fans during COVID-19 to better understand the impact of attendance on match outcome.</p>
 </section>
 <section id="project-presentation-video-and-slides" class="level2">
@@ -524,6 +530,7 @@ cookieconsent.run({
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1009,10 +1016,10 @@ cookieconsent.run({
 <span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="an">title:</span><span class="co"> "Report"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="co">---</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-label="4"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a><span class="fu">## Motivation: </span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a><span class="fu">## Motivation </span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-label="6"></a>The motivation for this project was easily apparent for us. We are all soccer players and we have a shared interest in the premier league. We had heard about a potential home-field advantage, and we feel like it exists, but we wanted to dig into the data for confirmation. This project is important to understand the context of each game and understand how one team has a greater chance of winning before the kickoff.</span>
 <span id="cb1-7"><a href="#cb1-7" aria-label="7"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a><span class="fu">## Research Question: </span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a><span class="fu">## Research Question </span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>We attempt to answer the question: Is there an evident home field advantage in the Premier League? We want to understand if and how home teams gain an advantage over their opponent, using in-game statistics like goals scored and red cards, as well as external factors like attendance rates. We want to look at each of these pieces individually and collectively to come to a conclusion.</span>
 <span id="cb1-10"><a href="#cb1-10" aria-label="10"></a></span>
 <span id="cb1-11"><a href="#cb1-11" aria-label="11"></a><span class="fu">## Background</span></span>
@@ -1027,41 +1034,66 @@ cookieconsent.run({
 <span id="cb1-20"><a href="#cb1-20" aria-label="20"></a><span class="fu">## Data</span></span>
 <span id="cb1-21"><a href="#cb1-21" aria-label="21"></a>We used Premier League match data from all 380 matches from the 2021-22 Premier League season. We found the data in the 2023-04-04 entry in the tidytuesday repository and FBref final table data. This data is widely available and routinely collected by analysts for the Premier League, its teams, and sports publications.</span>
 <span id="cb1-22"><a href="#cb1-22" aria-label="22"></a>To effectively use the data we needed to join the two data sets and edit the names of the teams so that they matched. Commonly abbreviated team names needed to be extended to join the data sets (e.g. Man Utd -&gt; Manchester United, Leeds -&gt; Leeds United, etc). The data sets record 22 variables from all 380 games/observations. It is a mix between categorical and quantitative variables.</span>
-<span id="cb1-23"><a href="#cb1-23" aria-label="23"></a></span>
-<span id="cb1-24"><a href="#cb1-24" aria-label="24"></a><span class="fu">## Data Insights and Conclusions.</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-label="25"></a>We found that more goals were scored at home than away, and that the home team won quite a few more games than the away teams. We found that red cards are given more frequently to the away team. Since red cards are a massive disadvantage for the team receiving them, the home team gains an advantage here. We also found that the support of a crowd matters. Attendance is related to the number of points a team earns throughout the season. A higher average attendance was associated with more total points on average. Of course, a bigger stadium capacity could mean more away fans too, but the data shows that away teams earned fewer points per unit increase in attendance than the home team. 15 of the 20 teams scored more goals at home than they did away. Looking at the league winners of this season, Manchester City, we see that of the 16 times they scored three or more goals, ten of those were at home. They scored 19 more goals at home than away throughout the season. Nearly 20% more of their goals were scored at home.</span>
-<span id="cb1-26"><a href="#cb1-26" aria-label="26"></a>Combined, we can conclude that there is indeed an evident home-field advantage, using the in-match statistics and external crowd support.</span>
-<span id="cb1-27"><a href="#cb1-27" aria-label="27"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-label="28"></a><span class="fu">## Visual Evidence of Home-Field Advantage</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-label="29"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-label="30"></a><span class="fu">### Average Goals: Home vs. Away</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-label="31"></a></span>
-<span id="cb1-32"><a href="#cb1-32" aria-label="32"></a><span class="al">![](assets/average-goals.png)</span>{width=60%}</span>
-<span id="cb1-33"><a href="#cb1-33" aria-label="33"></a></span>
-<span id="cb1-34"><a href="#cb1-34" aria-label="34"></a><span class="fu">### Distribution of Soccer Match Results</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-label="35"></a></span>
-<span id="cb1-36"><a href="#cb1-36" aria-label="36"></a><span class="al">![](assets/Math-Results.png)</span>{width=60%}</span>
-<span id="cb1-37"><a href="#cb1-37" aria-label="37"></a></span>
-<span id="cb1-38"><a href="#cb1-38" aria-label="38"></a><span class="fu">### Premier League Goals and Attendance</span></span>
-<span id="cb1-39"><a href="#cb1-39" aria-label="39"></a></span>
-<span id="cb1-40"><a href="#cb1-40" aria-label="40"></a><span class="al">![](assets/attendance-goals.png)</span>{width=60%}</span>
-<span id="cb1-41"><a href="#cb1-41" aria-label="41"></a></span>
-<span id="cb1-42"><a href="#cb1-42" aria-label="42"></a><span class="fu">### Manchester City Goals per Match</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-label="43"></a></span>
-<span id="cb1-44"><a href="#cb1-44" aria-label="44"></a><span class="al">![](assets/man-city.png)</span>{width=60%}</span>
-<span id="cb1-45"><a href="#cb1-45" aria-label="45"></a></span>
-<span id="cb1-46"><a href="#cb1-46" aria-label="46"></a><span class="fu">## Limitations and Future Work.</span></span>
-<span id="cb1-47"><a href="#cb1-47" aria-label="47"></a>We were limited in the size of the dataset. We only had one season of data, with some pretty basic variables. Our next steps would be to expand the dataset to include multiple Premier League seasons, and to examine matches played without fans during COVID-19 to better understand the impact of attendance on match outcome.</span>
+<span id="cb1-23"><a href="#cb1-23" aria-label="23"></a>Tidy Verse Link -&gt; https://github.com/rfordatascience/tidytuesday/blob/main/data/2023/2023-04-04/readme.md</span>
+<span id="cb1-24"><a href="#cb1-24" aria-label="24"></a>FBref -&gt; https://fbref.com/en/ </span>
+<span id="cb1-25"><a href="#cb1-25" aria-label="25"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-label="26"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-label="27"></a><span class="fu">## Data Insights and Conclusions</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-label="28"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-label="29"></a><span class="fu"># Does Playing at Home Actually Matter?</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-label="30"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-label="31"></a>At the beginning of this project, we shared a common belief: playing at home gives a Premier League team an advantage. As soccer players ourselves, this was something we had experienced and noticed, but we wanted to determine whether the numbers supported what we thought we knew. Our first step was to look at the most straightforward measure of offensive performance: goals scored.</span>
+<span id="cb1-32"><a href="#cb1-32" aria-label="32"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-label="33"></a>What we found supported our initial suspicion. On average, teams scored more goals when playing at home than when playing away. In fact, 15 of the 20 Premier League teams scored more goals at home throughout the 2021–22 season. This suggests that the advantage of playing at home goes beyond simply having familiar surroundings.</span>
+<span id="cb1-34"><a href="#cb1-34" aria-label="34"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-label="35"></a><span class="al">![](assets/average-goals.png)</span>{width=60%}</span>
+<span id="cb1-36"><a href="#cb1-36" aria-label="36"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-label="37"></a>But scoring more goals does not necessarily mean winning more games. We wanted to see whether this offensive advantage translated into actual results. When we examined the distribution of match outcomes, we found that home teams won considerably more games than away teams. This was an important finding because it connected the difference in goals scored to something that ultimately matters most in soccer: earning points and winning matches.</span>
+<span id="cb1-38"><a href="#cb1-38" aria-label="38"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-label="39"></a><span class="al">![](assets/Math-Results.png)</span>{width=60%}</span>
+<span id="cb1-40"><a href="#cb1-40" aria-label="40"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-label="41"></a><span class="fu"># What Makes Home Teams More Successful?</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-label="42"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-label="43"></a>After establishing that home teams generally performed better, we wanted to explore what might explain this advantage. One factor we were particularly interested in was the influence of the crowd. Anyone who has played in a loud stadium understands how much the atmosphere can affect a match. We wanted to see whether our data reflected that experience.</span>
+<span id="cb1-44"><a href="#cb1-44" aria-label="44"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-label="45"></a>Our analysis showed a positive relationship between average attendance and total goals scored. The relationship also differed between home and away teams, with away teams showing a weaker relationship between attendance and goals than home teams. This suggests that crowd support may play a role in offensive performance, although attendance alone cannot establish that crowd support causes teams to score more goals.</span>
+<span id="cb1-46"><a href="#cb1-46" aria-label="46"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-label="47"></a><span class="al">![](assets/attendance-goals.png)</span>{width=60%}</span>
 <span id="cb1-48"><a href="#cb1-48" aria-label="48"></a></span>
-<span id="cb1-49"><a href="#cb1-49" aria-label="49"></a><span class="fu">## Project Presentation Video and Slides</span></span>
-<span id="cb1-50"><a href="#cb1-50" aria-label="50"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> style</span><span class="op">=</span><span class="st">"display: flex; gap: 15px; width: 100%; align-items: flex-start;"</span><span class="dt">&gt;</span></span>
-<span id="cb1-51"><a href="#cb1-51" aria-label="51"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> style</span><span class="op">=</span><span class="st">"width: 50%; min-width: 0;"</span><span class="dt">&gt;</span></span>
-<span id="cb1-52"><a href="#cb1-52" aria-label="52"></a><span class="dt">&lt;</span><span class="kw">iframe</span><span class="ot"> src</span><span class="op">=</span><span class="st">"https://www.youtube.com/embed/wI89PILTlR4"</span><span class="ot"> width</span><span class="op">=</span><span class="st">"100%"</span><span class="ot"> height</span><span class="op">=</span><span class="st">"315"</span><span class="ot"> frameborder</span><span class="op">=</span><span class="st">"0"</span><span class="ot"> allowfullscreen</span><span class="dt">&gt;&lt;/</span><span class="kw">iframe</span><span class="dt">&gt;</span></span>
-<span id="cb1-53"><a href="#cb1-53" aria-label="53"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
-<span id="cb1-54"><a href="#cb1-54" aria-label="54"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> style</span><span class="op">=</span><span class="st">"width: 50%; min-width: 0;"</span><span class="dt">&gt;</span></span>
-<span id="cb1-55"><a href="#cb1-55" aria-label="55"></a><span class="dt">&lt;</span><span class="kw">iframe</span><span class="ot"> src</span><span class="op">=</span><span class="st">"https://docs.google.com/presentation/d/1ftueteScjQ-vOZhsdZw1MTaoeQci9Qnv2SJ-NGrq10A/embed?start=false</span><span class="er">&amp;</span><span class="st">loop=false</span><span class="er">&amp;</span><span class="st">delayms=3000"</span><span class="ot"> width</span><span class="op">=</span><span class="st">"100%"</span><span class="ot"> height</span><span class="op">=</span><span class="st">"315"</span><span class="ot"> frameborder</span><span class="op">=</span><span class="st">"0"</span><span class="ot"> allowfullscreen</span><span class="dt">&gt;&lt;/</span><span class="kw">iframe</span><span class="dt">&gt;</span></span>
-<span id="cb1-56"><a href="#cb1-56" aria-label="56"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
-<span id="cb1-57"><a href="#cb1-57" aria-label="57"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-49"><a href="#cb1-49" aria-label="49"></a>Crowd support was not the only potential explanation we considered. We also examined red cards and found that away teams received them more frequently than home teams. This matters because a red card forces a team to play with one fewer player for the remainder of the match. Being down a player can make it much harder to defend, create scoring opportunities, and compete for points. While this does not necessarily explain why away teams receive more red cards, it represents another difference that could contribute to the home team's advantage.</span>
+<span id="cb1-50"><a href="#cb1-50" aria-label="50"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-label="51"></a><span class="fu"># Looking at Manchester City</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-label="52"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-label="53"></a>To put our league-wide findings into perspective, we decided to look more closely at Manchester City, the champions of the 2021–22 Premier League season. We thought examining one of the league's strongest teams would provide a useful example of how home-field advantage might appear at the individual team level.</span>
+<span id="cb1-54"><a href="#cb1-54" aria-label="54"></a></span>
+<span id="cb1-55"><a href="#cb1-55" aria-label="55"></a>Even for a dominant team like Manchester City, the difference between home and away performances was noticeable. Of the 16 matches in which they scored three or more goals, 10 occurred at home. Across the entire season, Manchester City scored 19 more goals at home than away, meaning nearly 20% more of their goals came in home matches.</span>
+<span id="cb1-56"><a href="#cb1-56" aria-label="56"></a></span>
+<span id="cb1-57"><a href="#cb1-57" aria-label="57"></a><span class="al">![](assets/man-city.png)</span>{width=60%}</span>
+<span id="cb1-58"><a href="#cb1-58" aria-label="58"></a></span>
+<span id="cb1-59"><a href="#cb1-59" aria-label="59"></a><span class="fu"># Bringing Everything Together</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-label="60"></a></span>
+<span id="cb1-61"><a href="#cb1-61" aria-label="61"></a>When we began this project, we wanted to determine whether home-field advantage in the Premier League was actually supported by data or simply something that players, fans, and commentators believed existed. After examining 380 matches from the 2021–22 season, our findings strongly support the existence of a home-field advantage.</span>
+<span id="cb1-62"><a href="#cb1-62" aria-label="62"></a></span>
+<span id="cb1-63"><a href="#cb1-63" aria-label="63"></a>Home teams scored more goals, won more matches, and appeared to benefit from factors such as crowd attendance. We also found that away teams received red cards more frequently, potentially putting them at an additional disadvantage. Our examination of Manchester City provided another example of how these differences can appear even among the league's strongest teams.</span>
+<span id="cb1-64"><a href="#cb1-64" aria-label="64"></a></span>
+<span id="cb1-65"><a href="#cb1-65" aria-label="65"></a>Although we were limited to one season of data, the patterns we uncovered suggest that playing at home matters. What initially started as a shared belief among a group of soccer players became a finding supported by statistical evidence.</span>
+<span id="cb1-66"><a href="#cb1-66" aria-label="66"></a></span>
+<span id="cb1-67"><a href="#cb1-67" aria-label="67"></a>We found that more goals were scored at home than away, and that the home team won quite a few more games than the away teams. We found that red cards are given more frequently to the away team. Since red cards are a massive disadvantage for the team receiving them, the home team gains an advantage here. We also found that the support of a crowd matters. Attendance is related to the number of points a team earns throughout the season. A higher average attendance was associated with more total points on average. Of course, a bigger stadium capacity could mean more away fans too, but the data shows that away teams earned fewer points per unit increase in attendance than the home team. 15 of the 20 teams scored more goals at home than they did away. Looking at the league winners of this season, Manchester City, we see that of the 16 times they scored three or more goals, ten of those were at home. They scored 19 more goals at home than away throughout the season. Nearly 20% more of their goals were scored at home.</span>
+<span id="cb1-68"><a href="#cb1-68" aria-label="68"></a>Combined, we can conclude that there is indeed an evident home-field advantage, using the in-match statistics and external crowd support.</span>
+<span id="cb1-69"><a href="#cb1-69" aria-label="69"></a></span>
+<span id="cb1-70"><a href="#cb1-70" aria-label="70"></a></span>
+<span id="cb1-71"><a href="#cb1-71" aria-label="71"></a><span class="fu">## Limitations and Future Work</span></span>
+<span id="cb1-72"><a href="#cb1-72" aria-label="72"></a>We were limited in the size of the dataset. We only had one season of data, with some pretty basic variables. Our next steps would be to expand the dataset to include multiple Premier League seasons, and to examine matches played without fans during COVID-19 to better understand the impact of attendance on match outcome.</span>
+<span id="cb1-73"><a href="#cb1-73" aria-label="73"></a></span>
+<span id="cb1-74"><a href="#cb1-74" aria-label="74"></a><span class="fu">## Project Presentation Video and Slides</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-label="75"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> style</span><span class="op">=</span><span class="st">"display: flex; gap: 15px; width: 100%; align-items: flex-start;"</span><span class="dt">&gt;</span></span>
+<span id="cb1-76"><a href="#cb1-76" aria-label="76"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> style</span><span class="op">=</span><span class="st">"width: 50%; min-width: 0;"</span><span class="dt">&gt;</span></span>
+<span id="cb1-77"><a href="#cb1-77" aria-label="77"></a><span class="dt">&lt;</span><span class="kw">iframe</span><span class="ot"> src</span><span class="op">=</span><span class="st">"https://www.youtube.com/embed/wI89PILTlR4"</span><span class="ot"> width</span><span class="op">=</span><span class="st">"100%"</span><span class="ot"> height</span><span class="op">=</span><span class="st">"315"</span><span class="ot"> frameborder</span><span class="op">=</span><span class="st">"0"</span><span class="ot"> allowfullscreen</span><span class="dt">&gt;&lt;/</span><span class="kw">iframe</span><span class="dt">&gt;</span></span>
+<span id="cb1-78"><a href="#cb1-78" aria-label="78"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-label="79"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> style</span><span class="op">=</span><span class="st">"width: 50%; min-width: 0;"</span><span class="dt">&gt;</span></span>
+<span id="cb1-80"><a href="#cb1-80" aria-label="80"></a><span class="dt">&lt;</span><span class="kw">iframe</span><span class="ot"> src</span><span class="op">=</span><span class="st">"https://docs.google.com/presentation/d/1ftueteScjQ-vOZhsdZw1MTaoeQci9Qnv2SJ-NGrq10A/embed?start=false</span><span class="er">&amp;</span><span class="st">loop=false</span><span class="er">&amp;</span><span class="st">delayms=3000"</span><span class="ot"> width</span><span class="op">=</span><span class="st">"100%"</span><span class="ot"> height</span><span class="op">=</span><span class="st">"315"</span><span class="ot"> frameborder</span><span class="op">=</span><span class="st">"0"</span><span class="ot"> allowfullscreen</span><span class="dt">&gt;&lt;/</span><span class="kw">iframe</span><span class="dt">&gt;</span></span>
+<span id="cb1-81"><a href="#cb1-81" aria-label="81"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb1-82"><a href="#cb1-82" aria-label="82"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
