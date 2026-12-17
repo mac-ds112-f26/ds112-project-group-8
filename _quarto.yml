@@ -45,8 +45,8 @@ book:
       # footer text
 
   sidebar:
-    title: "Team Name"
-    logo: assets/sidebar-logo.png
+    title: "Premier League Data"
+    logo: assets/premier-league-logo.png
     logo-alt: "Random negative space illustration"
     collapse-level: 2
     style: "docked"

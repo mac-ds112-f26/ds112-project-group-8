@@ -9,7 +9,6 @@ The motivation for this project was easily apparent for us. We are all soccer pl
 We attempt to answer the question: Is there an evident home field advantage in the Premier League? We want to understand if and how home teams gain an advantage over their opponent, using in-game statistics like goals scored and red cards, as well as external factors like attendance rates. We want to look at each of these pieces individually and collectively to come to a conclusion.
 
 ## Background
-In order to understand the data, some context must be given.
 The Premier League is the top soccer league in the UK. The 20 teams in the league play every other team twice, at home and away, for a total of 38 games for each team.
 Now the variables we looked at will be defined:
 Points - A team earns 3 points for a win, 1 point for a draw, and 0 points for a loss.
