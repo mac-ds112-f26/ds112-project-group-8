@@ -25,6 +25,24 @@ To effectively use the data we needed to join the two data sets and edit the nam
 We found that more goals were scored at home than away, and that the home team won quite a few more games than the away teams. We found that red cards are given more frequently to the away team. Since red cards are a massive disadvantage for the team receiving them, the home team gains an advantage here. We also found that the support of a crowd matters. Attendance is related to the number of points a team earns throughout the season. A higher average attendance was associated with more total points on average. Of course, a bigger stadium capacity could mean more away fans too, but the data shows that away teams earned fewer points per unit increase in attendance than the home team. 15 of the 20 teams scored more goals at home than they did away. Looking at the league winners of this season, Manchester City, we see that of the 16 times they scored three or more goals, ten of those were at home. They scored 19 more goals at home than away throughout the season. Nearly 20% more of their goals were scored at home.
 Combined, we can conclude that there is indeed an evident home-field advantage, using the in-match statistics and external crowd support.
 
+## Visual Evidence of Home-Field Advantage
+
+### Average Goals: Home vs. Away
+
+![](assets/average-goals.png){width=60%}
+
+### Distribution of Soccer Match Results
+
+![](assets/Math-Results.png){width=60%}
+
+### Premier League Goals and Attendance
+
+![](assets/attendance-goals.png){width=60%}
+
+### Manchester City Goals per Match
+
+![](assets/man-city.png){width=60%}
+
 ## Limitations and Future Work.
 We were limited in the size of the dataset. We only had one season of data, with some pretty basic variables. Our next steps would be to expand the dataset to include multiple Premier League seasons, and to examine matches played without fans during COVID-19 to better understand the impact of attendance on match outcome.
 
