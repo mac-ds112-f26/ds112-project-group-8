@@ -24,7 +24,7 @@
     "href": "index.html#background",
     "title": "Home Team Advantage in the Premier League",
     "section": "Background",
-    "text": "Background\nIn order to understand the data, some context must be given. The Premier League is the top soccer league in the UK. The 20 teams in the league play every other team twice, at home and away, for a total of 38 games for each team. Now the variables we looked at will be defined: Points - A team earns 3 points for a win, 1 point for a draw, and 0 points for a loss. Goals - A goal is worth one point. Whichever team has more points wins the match. Goal Difference - goals scored minus goals conceded. Red Cards - A red card is shown to a player for two reasons: serious foul play, or violent conduct. The player is removed from the match and their team must play down one player for the remainder of the match. Attendance - The average number of spectators at the stadium watching the match.",
+    "text": "Background\nThe Premier League is the top soccer league in the UK. The 20 teams in the league play every other team twice, at home and away, for a total of 38 games for each team. Now the variables we looked at will be defined: Points - A team earns 3 points for a win, 1 point for a draw, and 0 points for a loss. Goals - A goal is worth one point. Whichever team has more points wins the match. Goal Difference - goals scored minus goals conceded. Red Cards - A red card is shown to a player for two reasons: serious foul play, or violent conduct. The player is removed from the match and their team must play down one player for the remainder of the match. Attendance - The average number of spectators at the stadium watching the match.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
     ]
@@ -50,6 +50,16 @@
     ]
   },
   {
+    "objectID": "index.html#visual-evidence-of-home-field-advantage",
+    "href": "index.html#visual-evidence-of-home-field-advantage",
+    "title": "Home Team Advantage in the Premier League",
+    "section": "Visual Evidence of Home-Field Advantage",
+    "text": "Visual Evidence of Home-Field Advantage\n\nAverage Goals: Home vs. Away\n\n\n\nDistribution of Soccer Match Results\n\n\n\nPremier League Goals and Attendance\n\n\n\nManchester City Goals per Match",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
+    ]
+  },
+  {
     "objectID": "index.html#limitations-and-future-work.",
     "href": "index.html#limitations-and-future-work.",
     "title": "Home Team Advantage in the Premier League",
@@ -64,7 +74,7 @@
     "href": "index.html#project-presentation-video-and-slides",
     "title": "Home Team Advantage in the Premier League",
     "section": "Project Presentation Video and Slides",
-    "text": "Project Presentation Video and Slides\nWatch our Presentation Video Use this link to view the slides along with the video.",
+    "text": "Project Presentation Video and Slides",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
     ]
