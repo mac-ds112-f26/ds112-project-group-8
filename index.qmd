@@ -2,9 +2,82 @@
 title: "Report"
 ---
 
-Your report goes here.
+## Motivation 
+The motivation for this project was easily apparent for us. We are all soccer players and we have a shared interest in the premier league. We had heard about a potential home-field advantage, and we feel like it exists, but we wanted to dig into the data for confirmation. This project is important to understand the context of each game and understand how one team has a greater chance of winning before the kickoff.
 
-```{r}
-# a test code chunk
-```
+## Research Question 
+We attempt to answer the question: Is there an evident home field advantage in the Premier League? We want to understand if and how home teams gain an advantage over their opponent, using in-game statistics like goals scored and red cards, as well as external factors like attendance rates. We want to look at each of these pieces individually and collectively to come to a conclusion.
+
+## Background
+The Premier League is the top soccer league in the UK. The 20 teams in the league play every other team twice, at home and away, for a total of 38 games for each team.
+Now the variables we looked at will be defined:
+Points - A team earns 3 points for a win, 1 point for a draw, and 0 points for a loss.
+Goals -  A goal is worth one point. Whichever team has more points wins the match.
+Goal Difference - goals scored minus goals conceded.
+Red Cards - A red card is shown to a player for two reasons: serious foul play, or violent conduct. The player is removed from the match and their team must play down one player for the remainder of the match.
+Attendance - The average number of spectators at the stadium watching the match.
+
+## Data
+We used Premier League match data from all 380 matches from the 2021-22 Premier League season. We found the data in the 2023-04-04 entry in the tidytuesday repository and FBref final table data. This data is widely available and routinely collected by analysts for the Premier League, its teams, and sports publications.
+To effectively use the data we needed to join the two data sets and edit the names of the teams so that they matched. Commonly abbreviated team names needed to be extended to join the data sets (e.g. Man Utd -> Manchester United, Leeds -> Leeds United, etc). The data sets record 22 variables from all 380 games/observations. It is a mix between categorical and quantitative variables.
+Tidy Verse Link -> https://github.com/rfordatascience/tidytuesday/blob/main/data/2023/2023-04-04/readme.md
+FBref -> https://fbref.com/en/ 
+
+
+## Data Insights and Conclusions
+
+# Does Playing at Home Actually Matter?
+
+At the beginning of this project, we shared a common belief: playing at home gives a Premier League team an advantage. As soccer players ourselves, this was something we had experienced and noticed, but we wanted to determine whether the numbers supported what we thought we knew. Our first step was to look at the most straightforward measure of offensive performance: goals scored.
+
+What we found supported our initial suspicion. On average, teams scored more goals when playing at home than when playing away. In fact, 15 of the 20 Premier League teams scored more goals at home throughout the 2021–22 season. This suggests that the advantage of playing at home goes beyond simply having familiar surroundings.
+
+![](assets/average-goals.png){width=60%}
+
+But scoring more goals does not necessarily mean winning more games. We wanted to see whether this offensive advantage translated into actual results. When we examined the distribution of match outcomes, we found that home teams won considerably more games than away teams. This was an important finding because it connected the difference in goals scored to something that ultimately matters most in soccer: earning points and winning matches.
+
+![](assets/Math-Results.png){width=60%}
+
+# What Makes Home Teams More Successful?
+
+After establishing that home teams generally performed better, we wanted to explore what might explain this advantage. One factor we were particularly interested in was the influence of the crowd. Anyone who has played in a loud stadium understands how much the atmosphere can affect a match. We wanted to see whether our data reflected that experience.
+
+Our analysis showed a positive relationship between average attendance and total goals scored. The relationship also differed between home and away teams, with away teams showing a weaker relationship between attendance and goals than home teams. This suggests that crowd support may play a role in offensive performance, although attendance alone cannot establish that crowd support causes teams to score more goals.
+
+![](assets/attendance-goals.png){width=60%}
+
+Crowd support was not the only potential explanation we considered. We also examined red cards and found that away teams received them more frequently than home teams. This matters because a red card forces a team to play with one fewer player for the remainder of the match. Being down a player can make it much harder to defend, create scoring opportunities, and compete for points. While this does not necessarily explain why away teams receive more red cards, it represents another difference that could contribute to the home team's advantage.
+
+# Looking at Manchester City
+
+To put our league-wide findings into perspective, we decided to look more closely at Manchester City, the champions of the 2021–22 Premier League season. We thought examining one of the league's strongest teams would provide a useful example of how home-field advantage might appear at the individual team level.
+
+Even for a dominant team like Manchester City, the difference between home and away performances was noticeable. Of the 16 matches in which they scored three or more goals, 10 occurred at home. Across the entire season, Manchester City scored 19 more goals at home than away, meaning nearly 20% more of their goals came in home matches.
+
+![](assets/man-city.png){width=60%}
+
+# Bringing Everything Together
+
+When we began this project, we wanted to determine whether home-field advantage in the Premier League was actually supported by data or simply something that players, fans, and commentators believed existed. After examining 380 matches from the 2021–22 season, our findings strongly support the existence of a home-field advantage.
+
+Home teams scored more goals, won more matches, and appeared to benefit from factors such as crowd attendance. We also found that away teams received red cards more frequently, potentially putting them at an additional disadvantage. Our examination of Manchester City provided another example of how these differences can appear even among the league's strongest teams.
+
+Although we were limited to one season of data, the patterns we uncovered suggest that playing at home matters. What initially started as a shared belief among a group of soccer players became a finding supported by statistical evidence.
+
+We found that more goals were scored at home than away, and that the home team won quite a few more games than the away teams. We found that red cards are given more frequently to the away team. Since red cards are a massive disadvantage for the team receiving them, the home team gains an advantage here. We also found that the support of a crowd matters. Attendance is related to the number of points a team earns throughout the season. A higher average attendance was associated with more total points on average. Of course, a bigger stadium capacity could mean more away fans too, but the data shows that away teams earned fewer points per unit increase in attendance than the home team. 15 of the 20 teams scored more goals at home than they did away. Looking at the league winners of this season, Manchester City, we see that of the 16 times they scored three or more goals, ten of those were at home. They scored 19 more goals at home than away throughout the season. Nearly 20% more of their goals were scored at home.
+Combined, we can conclude that there is indeed an evident home-field advantage, using the in-match statistics and external crowd support.
+
+
+## Limitations and Future Work
+We were limited in the size of the dataset. We only had one season of data, with some pretty basic variables. Our next steps would be to expand the dataset to include multiple Premier League seasons, and to examine matches played without fans during COVID-19 to better understand the impact of attendance on match outcome.
+
+## Project Presentation Video and Slides
+<div style="display: flex; gap: 15px; width: 100%; align-items: flex-start;">
+<div style="width: 50%; min-width: 0;">
+<iframe src="https://www.youtube.com/embed/wI89PILTlR4" width="100%" height="315" frameborder="0" allowfullscreen></iframe>
+</div>
+<div style="width: 50%; min-width: 0;">
+<iframe src="https://docs.google.com/presentation/d/1ftueteScjQ-vOZhsdZw1MTaoeQci9Qnv2SJ-NGrq10A/embed?start=false&loop=false&delayms=3000" width="100%" height="315" frameborder="0" allowfullscreen></iframe>
+</div>
+</div>
 
