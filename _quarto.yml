@@ -45,7 +45,7 @@ book:
       # footer text
 
   sidebar:
-    title: "Premier League Data"
+    title: "Detroit Redwings"
     logo: assets/premier-league-logo.png
     logo-alt: "Random negative space illustration"
     collapse-level: 2
